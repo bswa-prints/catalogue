@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ajahn Brahm talks to transcribe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Ajahn Brahm talks to transcribe</h1>
+  <p>Talks no one has taken on yet. Choose one marked <strong>Available</strong>, press <strong>Reserve this talk</strong> to send us an email, and download its draft if it has one.</p>
+</header>
+
+<form id="filters" role="search" onsubmit="return false">
+  <label>Search <input id="q" type="search" placeholder="Title, code or series" autocomplete="off"></label>
+  <label>Kind <select id="kind"><option value="">All</option></select></label>
+  <label>Year <select id="year"><option value="">All</option></select></label>
+  <label><input id="avail" type="checkbox" checked> Available only</label>
+</form>
+
+<p id="summary" aria-live="polite">Loading the list…</p>
+<p id="sheet-note" hidden></p>
+
+<ol id="talks"></ol>
+<nav id="pager" aria-label="Pages"></nav>
+
+<footer>
+  <p>The drafts are AI transcripts: expect mistakes. The draft is a starting point; the audio is the authority.</p>
+  <p>Questions: <a href="mailto:articles.transcriptions@bswa.org">articles.transcriptions@bswa.org</a></p>
+</footer>
+
+<script src="vendor/jszip-3.10.1.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

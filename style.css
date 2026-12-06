@@ -1,0 +1,44 @@
+/* Gentium (SIL Open Font License: fonts/OFL.txt); colours from gruvbox-material, light. */
+@font-face { font-family: Gentium; src: url(fonts/Gentium-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Gentium; src: url(fonts/Gentium-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Gentium; src: url(fonts/Gentium-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: Gentium; src: url(fonts/Gentium-BoldItalic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+:root { color-scheme: light; --bg: #fbf1c7; --fg: #504945; --mute: #7c6f64; --rule: #d5c4a1; --tint: #f2e5bc;
+  --accent: #c35e0a; --link: #45707a; --link-hover: #4c7a5d; --ok: #6c782e; --held: #b47109; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 62rem; padding: 1.5rem 1.25rem 4rem; background: var(--bg); color: var(--fg);
+  font: 1.15rem/1.5 Gentium, "Gentium Plus", Georgia, serif; }
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+h1 { font-size: 2rem; line-height: 1.25; margin: .3rem 0 .5rem; }
+header p, footer p { color: var(--mute); }
+#filters { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; padding: .8rem 0; border-block: 1px solid var(--rule); }
+#filters label { display: flex; gap: .4rem; align-items: center; }
+input, select, button { font: inherit; color: var(--fg); }
+input[type="search"], select { padding: .25rem .5rem; border: 1px solid var(--rule); background: var(--bg); }
+#q { width: 18rem; max-width: 100%; }
+input[type="checkbox"] { accent-color: var(--accent); }
+#summary { font-weight: 700; }
+#sheet-note { padding: .5rem .8rem; border-left: 3px solid var(--held); background: var(--tint); }
+#talks { list-style: none; padding: 0; margin: 0; }
+#talks li { padding: .8rem 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: .3rem 1rem; }
+.title { font-weight: 700; }
+.meta { color: var(--mute); font-size: .95rem; }
+.code { letter-spacing: .03em; }
+.status { font-size: .9rem; font-weight: 700; }
+.status.Available { color: var(--ok); }
+.status.Reserved { color: var(--held); }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: end; font-size: 1rem; }
+.actions a, .actions button { padding: .25rem .7rem; border: 1px solid var(--rule); border-radius: .25rem; background: var(--tint);
+  color: var(--link); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.actions a:hover, .actions button:hover { border-color: var(--link); color: var(--link-hover); }
+/* Text on blue as gruvbox-material sets it (DiffText and others: bg0 on blue). */
+.actions .reserve { background: var(--link); border-color: var(--link); color: var(--bg); font-weight: 700; }
+.actions .reserve:hover { background: #3a5f68; border-color: #3a5f68; color: var(--bg); }
+.actions button[disabled] { opacity: .6; cursor: progress; }
+#pager { display: flex; gap: 1rem; justify-content: center; align-items: center; padding: 1rem 0; }
+#pager button { padding: .25rem .8rem; border: 1px solid var(--rule); background: var(--tint); cursor: pointer; }
+#pager button[disabled] { opacity: .5; cursor: default; }
+footer { margin-top: 2rem; border-top: 1px solid var(--rule); font-size: .95rem; }
+@media (max-width: 40rem) { #talks li { grid-template-columns: 1fr; } .actions { justify-content: start; } }
