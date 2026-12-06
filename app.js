@@ -75,12 +75,15 @@ async function loadReserved() {
   } catch (e) {
     const n = $('sheet-note');
     n.hidden = false;
-    n.textContent = 'The list of reserved talks could not be read just now, so every talk shows as Available. ' +
+    n.textContent = 'The list of reserved talks could not be read just now, so some talks may show as Available when they are not. ' +
       'Reload the page in a minute; if it persists, email ' + RESERVE_TO + ' before starting.';
   }
 }
 
-const isReserved = (t) => reserved.codes.has(t.code) || reserved.titles.has(norm(t.title) + '|' + t.year);
+/* The live sheet decides; if it couldn't be read, a talk taken at the last build stays Reserved. */
+const isReserved = (t) => reserved.loaded
+  ? reserved.codes.has(t.code) || reserved.titles.has(norm(t.title) + '|' + t.year)
+  : Boolean(t.taken);
 
 function fillSelects() {
   const kinds = new Set(talks.map(kindOf));
