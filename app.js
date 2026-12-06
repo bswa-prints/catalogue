@@ -125,10 +125,13 @@ function render() {
   $('talks').innerHTML = shown.map((t) => {
     const held = isReserved(t), st = held ? 'Reserved' : 'Available';
     const when = longDate(t.date) || (t.year || 'Year unknown');
-    const meta = [when, t.series_or_venue, hm(t.duration)].filter(Boolean).map(esc).join(' · ');
+    // A retreat track's title already starts with its series ("Nine-Day Retreat, April 2011 (3/19): …").
+    const series = t.series_or_venue && !t.title.startsWith(t.series_or_venue) ? t.series_or_venue : '';
+    const meta = [when, series, hm(t.duration)].filter(Boolean).map(esc).join(' · ');
     const acts = [];
-    if (t.audio_url) acts.push('<a href="' + esc(t.audio_url) + '" target="_blank" rel="noopener">Listen</a>');
-    if (t.page_url) acts.push('<a href="' + esc(t.page_url) + '" target="_blank" rel="noopener">Episode page</a>');
+    // Listen opens the episode page (player and download, counted in Podbean's statistics), not the bare file.
+    const listen = t.page_url || t.audio_url;
+    if (listen) acts.push('<a href="' + esc(listen) + '" target="_blank" rel="noopener">Listen</a>');
     if (t.has_draft) acts.push('<button type="button" data-docx="' + esc(t.code) + '">Draft (.docx)</button>');
     if (!held) acts.push('<a class="reserve" href="' + esc(reserveLink(t)) + '" target="_blank" rel="noopener">Reserve this talk</a>');
     return '<li><div><div class="title">' + esc(t.title) + '</div>' +
