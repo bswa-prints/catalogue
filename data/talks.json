@@ -10961,8 +10961,8 @@
 },
 {
 "code": "RR1998-08",
-"slug": "Anatta-And-The-5-Khandas_Brahm_1998-09-16",
-"title": "Anatta and the 5 Khandas",
+"slug": "Anatta-And-The-5-Khandhas_Brahm_1998-09-16",
+"title": "Anatta and the 5 Khandhas",
 "year": 1998,
 "date": "1998-09-16",
 "series_or_venue": "1998 Rains Retreat",
@@ -10974,7 +10974,7 @@
 "has_draft": true,
 "taken": true,
 "pb_id": "pb22232302",
-"file": "Anatta-And-The-5-Khandas_Brahm_1998-09-16"
+"file": "Anatta-And-The-5-Khandhas_Brahm_1998-09-16"
 },
 {
 "code": "RR1998-09",
@@ -12263,23 +12263,6 @@
 "file": "Method-Of-The-Five-Hindrances_Brahm_2006-08-08"
 },
 {
-"code": "RR2006-06",
-"slug": "The-3-Types-Of-Dukkha_Brahm_2006-08-16",
-"title": "The 3 Types of Dukkha",
-"year": 2006,
-"date": "2006-08-16",
-"series_or_venue": "2006 Rains Retreat",
-"duration": 3164,
-"audio_url": "https://mcdn.podbean.com/mf/web/jfxm3c/06_The_3_types_of_Dukkha_53m_16-08-2006.mp3",
-"bswa_page_url": "https://bswa.org/teaching/2006-rains-retreat-teachings/",
-"page_url": "https://deeperdhamma.podbean.com/e/2006-rains-retreat-611-the-3-types-of-dukha-ajahn-brahm/",
-"source": "deeperdhamma",
-"has_draft": true,
-"taken": true,
-"pb_id": "pb20890908",
-"file": "The-3-Types-Of-Dukkha_Brahm_2006-08-16"
-},
-{
 "code": "RR2006-07",
 "slug": "",
 "title": "Upadana the Fuel of Delusion",
@@ -12843,8 +12826,8 @@
 },
 {
 "code": "RR2010-02",
-"slug": "Unbending-Khanddhas_Brahm_2010-08-04",
-"title": "Unbending Khanddhas",
+"slug": "Unbending-Khandhas_Brahm_2010-08-04",
+"title": "Unbending Khandhas",
 "year": 2010,
 "date": "2010-08-04",
 "series_or_venue": "2010 Rains Retreat",
@@ -12856,7 +12839,7 @@
 "has_draft": true,
 "taken": true,
 "pb_id": "pb21659196",
-"file": "Unbending-Khanddhas_Brahm_2010-08-04"
+"file": "Unbending-Khandhas_Brahm_2010-08-04"
 },
 {
 "code": "RR2010-03",
@@ -13679,8 +13662,8 @@
 },
 {
 "code": "RR2015-04",
-"slug": "This-The-Eightfold-Path-Is-The-Only-Path_Brahm_2015-08-26",
-"title": "This the Eightfold Path is the Only Path",
+"slug": "The-Eightfold-Path-Is-The-Only-Path_Brahm_2015-08-26",
+"title": "The Eightfold Path is the Only Path",
 "year": 2015,
 "date": "2015-08-26",
 "series_or_venue": "2015 Rains Retreat",
@@ -13691,7 +13674,7 @@
 "source": "deeperdhamma",
 "has_draft": true,
 "pb_id": "pb22741551",
-"file": "This-The-Eightfold-Path-Is-The-Only-Path_Brahm_2015-08-26"
+"file": "The-Eightfold-Path-Is-The-Only-Path_Brahm_2015-08-26"
 },
 {
 "code": "RR2015-05",
