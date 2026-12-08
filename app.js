@@ -7,7 +7,7 @@ const RESERVE_TO = 'articles.transcriptions@bswa.org';
 const SHEET_ID = '1191beMNRqu5wl6ZYo1ae4aoEa56mazlp1allmzvy3gM';  // the volunteer sheet (coord/apps-script/Config.gs)
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=Talks';
 const PER_PAGE = 50;
-const CREDIT = 'AI transcript by Richard of Deeper Dhamma (deeperdhamma.podbean.com), used with his permission.';
+const CREDIT = 'AI transcript by Richard of ‘Deeper Dhamma’, used with his permission.';
 const KINDS = {
   RR: 'Rains Retreat', ND: 'Nine-day retreat', RT: 'Other retreat', FN: 'Friday night talk',
   SC: 'Sutta class', WB: 'Word of the Buddha', DT: 'Other dated talk', AB: 'Undated talk'
