@@ -170,13 +170,15 @@ async function makeDocx(code) {
   const start = doc.indexOf('<w:body>') + '<w:body>'.length, end = doc.indexOf('<w:sectPr');
   if (start < 8 || end < start) throw new Error('template layout');
   zip.file('word/document.xml', doc.slice(0, start) + body + doc.slice(end));
-  if (t.source === 'deeperdhamma') {  // the credit (decision 3), small, under the page number
-    const ftr = await zip.file('word/footer1.xml').async('string');
-    if (ftr.indexOf('</w:ftr>') < 0) throw new Error('template footer');
-    zip.file('word/footer1.xml', ftr.replace('</w:ftr>', '<w:p><w:pPr><w:jc w:val="center"/></w:pPr>' +
-      '<w:r><w:rPr><w:sz w:val="16"/><w:szCs w:val="16"/></w:rPr><w:t xml:space="preserve">' + xmlText(CREDIT) +
-      '</w:t></w:r></w:p></w:ftr>'));
-  }
+  // The footer, small, under the page number: the talk's code (the transcriber's guide, 'Sending it back'),
+  // and Richard's credit (decision 3) on his drafts.
+  const small = (text) => '<w:p><w:pPr><w:jc w:val="center"/></w:pPr>' +
+    '<w:r><w:rPr><w:sz w:val="16"/><w:szCs w:val="16"/></w:rPr><w:t xml:space="preserve">' + xmlText(text) +
+    '</w:t></w:r></w:p>';
+  const ftr = await zip.file('word/footer1.xml').async('string');
+  if (ftr.indexOf('</w:ftr>') < 0) throw new Error('template footer');
+  zip.file('word/footer1.xml', ftr.replace('</w:ftr>', small('Catalogue code: ' + t.code) +
+    (t.source === 'deeperdhamma' ? small(CREDIT) : '') + '</w:ftr>'));
   const core = await zip.file('docProps/core.xml').async('string');
   zip.file('docProps/core.xml', core.replace(/<dc:title>[^<]*<\/dc:title>|<dc:title\s*\/>/,
     '<dc:title>' + xmlText(t.title) + '</dc:title>'));
@@ -184,7 +186,7 @@ async function makeDocx(code) {
     mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = code + '_Transcript-AI.docx';
+  a.download = (t.file || code) + '_Transcript-AI.docx';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
