@@ -1,4 +1,4 @@
-/* The catalogue page (notes/BSWA_Prints_Static_Catalogue_Proposal.md, step 3).
+/* The catalogue page (notes/coord/BSWA_Prints_Static_Catalogue_Proposal.md, step 3).
  * Reads data/talks.json (tools/catalogue.py), the volunteer sheet's CSV for Reserved, and on a
  * download data/t/<code>.json plus template.docx (the BSWA transcription template, tools/portal.py). */
 'use strict';
